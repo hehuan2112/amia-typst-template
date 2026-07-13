@@ -1,11 +1,11 @@
 // ============================================================
 // AMIA Annual Symposium — Template Core Library
 // ============================================================
-// Implements the AMIA submission format:
 //   - US Letter, 1in margins, single column
 //   - Times New Roman 10pt, single-spaced, justified
 //   - Title: 14pt bold centered
-//   - Authors: 12pt bold centered
+//   - Authors: 12pt bold centered, comma-separated
+//   - 12pt headings: bold / bold+italic / italic
 //   - Vancouver-style superscript citations
 //   - No page numbers
 // ============================================================
@@ -14,8 +14,8 @@
 #set page(
   paper: "us-letter",
   margin: (left: 1in, right: 1in, top: 1in, bottom: 1in),
-  numbering: none,          // no page numbers
-  header: none,             // no running header
+  numbering: none,
+  header: none,
 )
 
 // ---- Global Text Defaults ----
@@ -28,92 +28,76 @@
 // ---- Paragraph Defaults ----
 #set par(
   justify: true,
-  leading: 0.65em,         // single-spaced feel
-  first-line-indent: 0pt,  // no indent per AMIA style (block paragraphs)
+  leading: 0.65em,
+  first-line-indent: 0pt,
+  spacing: 3pt,             // body text: 3pt after
 )
 
 // ---- Heading Defaults ----
-// Level 1: section headings (e.g., Introduction, Methods)
 #set heading(
-  level: 1,
-  numbering: none,           // AMIA uses unnumbered headings
+  numbering: none,
   outlined: true,
 )
-#show heading.where(level: 1): set text(
-  size: 11pt,
-  weight: "bold",
-  style: "normal",
-)
-#show heading.where(level: 1): set par(
-  leading: 1.2em,
-  first-line-indent: 0pt,
-)
-#show heading.where(level: 1): block(above: 1.5em, below: 0.5em)
 
-// Level 2: subsection headings
-#show heading.where(level: 2): set text(
-  size: 10pt,
-  weight: "bold",
-  style: "italic",
-)
-#show heading.where(level: 2): set par(
-  leading: 1.0em,
-  first-line-indent: 0pt,
-)
-#show heading.where(level: 2): block(above: 1.0em, below: 0.3em)
+// Level 1: section headings (e.g., Introduction, Methods) — 12pt bold
+#show heading.where(level: 1): set text(size: 12pt, weight: "bold", style: "normal")
+#show heading.where(level: 1): set par(leading: 0.65em, first-line-indent: 0pt, spacing: 3pt)
 
-// ---- Figure Defaults ----
-#set figure(
-  placement: top,
-  caption: none,  // we style captions manually
-)
-#set table(
-  stroke: 0.5pt + black,
-)
+// Level 2: sub-section headings — 12pt bold + italic
+#show heading.where(level: 2): set text(size: 12pt, weight: "bold", style: "italic")
+#show heading.where(level: 2): set par(leading: 0.65em, first-line-indent: 0pt, spacing: 3pt)
 
-// ---- Bibliography Defaults ----
-// AMIA uses Vancouver style; we rely on a .csl file or built-in style.
-// The user calls `#bibliography()` in their document body.
+// Level 3: sub-sub-section headings — 12pt italic
+#show heading.where(level: 3): set text(size: 12pt, weight: "regular", style: "italic")
+#show heading.where(level: 3): set par(leading: 0.65em, first-line-indent: 0pt, spacing: 3pt)
+
+// ---- Figure / Table Caption Defaults ----
+#set figure(placement: top)
+#show figure.caption: set text(size: 9pt)
+#show figure.caption: set par(leading: 0.5em, spacing: 0pt)
+
+// ---- Table Defaults ----
+#set table(stroke: 0.5pt + black)
 
 // ---- Helper: Vancouver-style superscript citations ----
-// Render citation numbers as superscript (AMIA preferred format)
 #show cite: super
 
 // ---- Helper: Title Block ----
-// Renders the title, authors, and affiliations per AMIA format.
+// Renders title, authors (comma-separated), and affiliations with 1,2,3 numbering.
 #let title-block(title-text, authors, affiliations) = {
   set align(center)
 
   // --- Title: 14pt bold ---
   set text(size: 14pt, weight: "bold")
-  block(title-text)
-
-  // --- Authors: 12pt bold ---
-  set text(size: 12pt, weight: "bold")
-  let author-entries = authors.map(((name, inst-keys)) => {
-    let sup-keys = inst-keys.map(k => super(text(size: 0.7em, k)))
-    [#name #sup-keys.join(", ")]
-  })
-  v(4pt)
-  block(author-entries.join(linebreak()))
-
-  // --- Affiliations ---
-  set text(size: 10pt, weight: "regular", style: "italic")
-  v(2pt)
-  let affil-entries = affiliations.enumerate().map(((i, (key, value))) => {
-    [ #super(text(size: 0.7em, key)) #value ]
-  })
-  block(affil-entries.join(linebreak()))
+  title-text
   v(6pt)
+
+  // --- Authors: 12pt bold, comma-separated ---
+  set text(size: 12pt, weight: "bold")
+  let author-entries = authors.map(((name, inst-idxs)) => {
+    let sup-nums = inst-idxs.map(i => super(str(i)))
+    [#name#sup-nums.join(",")]
+  })
+  author-entries.join(", ")
+  v(4pt)
+
+  // --- Affiliations: numbered 1, 2, 3 ---
+  set text(size: 10pt, weight: "regular", style: "italic")
+  let affil-entries = affiliations.enumerate().map(((i, text)) => {
+    let num = super(str(i + 1))
+    [#num #text]
+  })
+  affil-entries.join(linebreak())
+  v(8pt)
 }
 
 // ---- Helper: Abstract Block ----
-// AMIA requires 125–150 word abstract.
+// "Abstract" heading (sentence case) then body text.
 #let abstract-block(body) = {
   set align(left)
+  set text(size: 10pt, weight: "bold")
+  [Abstract. ]
   set text(size: 10pt, weight: "regular")
-  set par(leading: 0.65em, first-line-indent: 0pt)
-  [*ABSTRACT.* ]
   body
   v(6pt)
 }
@@ -124,22 +108,20 @@
   set text(size: 10pt)
   let kw = words.join("; ")
   [*Keywords:* #kw]
-  v(6pt)
+  v(8pt)
 }
 
 // ---- Helper: References Heading ----
-// AMIA requires a centered "References" heading at the end.
 #let references-heading() = {
   set align(center)
-  set text(size: 11pt, weight: "bold")
-  block([References])
+  set text(size: 12pt, weight: "bold")
+  [References]
   set align(left)
   v(0.3em)
 }
 
 // ---- Bibliography output style ----
-// Ensure numbered list for references (Vancouver style)
-// Suppress the automatically added "Bibliography" heading
+// Suppress the auto "Bibliography" heading; 9pt text
 #show bibliography: set heading(outlined: false)
-#show bibliography: set par(first-line-indent: 0pt)
+#show bibliography: set par(first-line-indent: 0pt, spacing: 0pt)
 #show bibliography: set text(size: 9pt)

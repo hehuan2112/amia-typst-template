@@ -7,29 +7,21 @@
 //   #show: amia-symposium.with(
 //     title: "Your Paper Title",
 //     authors: (
-//       ("John Doe", ("a",)),
-//       ("Jane Smith", ("a", "b")),
+//       ("John Doe", (1,)),
+//       ("Jane Smith", (1, 2)),
 //     ),
 //     affiliations: (
-//       ("a", "Department of Biomedical Informatics, University X, City, State"),
-//       ("b", "Department of Computer Science, University Y, City, State"),
+//       "Dept of Biomedical Informatics, University X, City, State",
+//       "Dept of Computer Science, University Y, City, State",
 //     ),
 //     abstract: [#lorem(80)],
 //     keywords: ("NLP", "Clinical Informatics"),
-//     bib: bibliography("refs.bib", style: "vancouver"),
+//     bib: bibliography("refs.bib", style: "nlm-citation-sequence"),
 //   )
 // ============================================================
 
 #import "lib.typ": title-block, abstract-block, keywords-block, references-heading
 
-/// Create an AMIA Annual Symposium paper.
-///
-/// - title (string): The paper title.
-/// - authors (array): Array of (name, affiliation-keys) pairs.
-/// - affiliations (array): Array of (key, text) pairs.
-/// - abstract (content): Abstract body.
-/// - keywords (array): Array of keyword strings.
-/// - bib (content): A bibliography() call for the references.
 #let amia-symposium(
   title: "Title",
   authors: (),

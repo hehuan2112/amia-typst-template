@@ -6,10 +6,13 @@ A Typst template for the **AMIA Annual Symposium** paper submission format.
 
 - ✅ **Single-column** layout (US Letter, 1-inch margins)
 - ✅ Times New Roman throughout (Title 14pt, Authors 12pt, Body 10pt)
+- ✅ **Authors on one line** comma-separated, with superscript 1,2,3 affiliation markers
 - ✅ Vancouver-style **superscript** citations (`nlm-citation-sequence`)
 - ✅ **No page numbers** (per AMIA requirement)
-- ✅ Custom title block with superscripted author-institution mapping
+- ✅ All headings **12pt** (bold / bold+italic / italic)
 - ✅ Abstract and keywords block
+- ✅ **3pt** paragraph spacing after body text
+- ✅ **9pt** figure/table captions
 - ✅ Centered **References** heading
 - ✅ Clean, simple usage via `#show: amia-symposium.with(...)`
 
@@ -57,13 +60,13 @@ Write your paper:
   title: "Your Paper Title",
 
   authors: (
-    ("Author One, PhD", ("a",)),
-    ("Author Two, MD", ("a", "b")),
+    ("Author One, PhD", (1,)),
+    ("Author Two, MD", (1, 2)),
   ),
 
   affiliations: (
-    ("a", "Department, Institution, City, State"),
-    ("b", "Department, Institution, City, State"),
+    "Department, Institution, City, State",
+    "Department, Institution, City, State",
   ),
 
   abstract: [
@@ -114,12 +117,15 @@ The template is designed for **Papers** (5–10 pages) and **Student Papers**. F
 - [x] Single column
 - [x] Times New Roman, 10pt body text
 - [x] Title: 14pt bold centered
-- [x] Authors: 12pt bold centered with superscript affiliations
-- [x] Abstract: 125–150 words
-- [x] Section headings: bold
-- [x] Subsection headings: bold italic
+- [x] Authors: 12pt bold centered, comma-separated, with numeric superscripts
+- [x] Abstract: sentence case "Abstract." label
+- [x] Section headings (L1): 12pt bold
+- [x] Subsection headings (L2): 12pt bold italic
+- [x] Sub-subsection headings (L3): 12pt italic
+- [x] Body text: 3pt paragraph spacing after
 - [x] Vancouver-style superscript citations
 - [x] References listed in order of appearance
+- [x] Figure/table captions: 9pt
 - [x] No page numbers
 - [x] PDF output
 

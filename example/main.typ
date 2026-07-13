@@ -1,7 +1,7 @@
 // ============================================================
 // AMIA Symposium Example Paper
 // ============================================================
-// Compile: typst compile example/main.typ
+// Compile: typst compile --root . example/main.typ
 
 #import "../template/amia-symposium.typ": amia-symposium
 
@@ -9,14 +9,14 @@
   title: "The Impact of Natural Language Processing on Clinical Decision Support: A Systematic Review",
 
   authors: (
-    ("John A. Smith, PhD", ("a",)),
-    ("Jane M. Doe, MD, MS", ("a", "b")),
-    ("Robert L. Johnson, MPH", ("b",)),
+    ("John A. Smith, PhD", (1,)),
+    ("Jane M. Doe, MD, MS", (1, 2)),
+    ("Robert L. Johnson, MPH", (2,)),
   ),
 
   affiliations: (
-    ("a", "Department of Biomedical Informatics, University of Health Sciences, Boston, MA"),
-    ("b", "Division of Clinical Informatics, Memorial Hospital, New York, NY"),
+    "Department of Biomedical Informatics, University of Health Sciences, Boston, MA",
+    "Division of Clinical Informatics, Memorial Hospital, New York, NY",
   ),
 
   abstract: [
@@ -34,8 +34,6 @@
 )
 
 // ---- Main body ----
-// This is included inline for the example.
-// In a real paper you might #include "text-body.typ"
 
 = Introduction
 
