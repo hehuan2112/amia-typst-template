@@ -30,7 +30,7 @@
     "Systematic Review",
   ),
 
-  bib: bibliography("refs.bib", style: "nlm-citation-sequence"),
+  bib: bibliography("refs.bib", style: "american-medical-association"),
 )
 
 // ---- Main body ----
@@ -61,7 +61,14 @@ Two reviewers independently extracted data on study characteristics, NLP methods
 
 == Study Selection
 
-Our search yielded 1,247 unique records, of which 42 studies met the inclusion criteria. The inter-rater agreement for study selection was high (kappa = 0.84).
+Our search yielded 1,247 unique records, of which 42 studies met the inclusion criteria (@fig-flow). The inter-rater agreement for study selection was high (kappa = 0.84).
+
+#figure(
+  image("fig1.png", width: 100%),
+  caption: [Study selection flow: (a) records identified, (b) title/abstract
+    screening, (c) duplicates removed, (d) full-text assessment, (e) excluded
+    studies, and (f) studies included in the final synthesis.],
+) <fig-flow>
 
 == Characteristics of Included Studies
 
@@ -70,8 +77,6 @@ Of the 42 included studies, 28 (66.7%) focused on medication-related CDS, 8 (19.
 #figure(
   table(
     columns: (auto, auto, auto),
-    rows: 5,
-    inset: 10pt,
     align: (left, center, center),
     table.header(
       table.cell([Study Characteristic]),
@@ -93,8 +98,6 @@ The most commonly used NLP approaches were transformer-based models (n=23, 54.8%
 #figure(
   table(
     columns: (auto, auto, auto),
-    rows: 4,
-    inset: 10pt,
     align: (left, center, center),
     table.header(
       table.cell([NLP Approach]),

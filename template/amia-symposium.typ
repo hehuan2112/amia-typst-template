@@ -20,7 +20,7 @@
 //   )
 // ============================================================
 
-#import "lib.typ": title-block, abstract-block, keywords-block, references-heading
+#import "lib.typ": template-styles, title-block, abstract-block, keywords-block, references-heading
 
 #let amia-symposium(
   title: "Title",
@@ -31,14 +31,14 @@
   bib: none,
   body,
 ) = {
+  // ---- Apply document-wide styles (page, text, headings, captions, bib) ----
+  show: template-styles
+
   // ---- Title Block ----
   title-block(title, authors, affiliations)
 
   // ---- Abstract ----
   abstract-block(abstract)
-
-  // ---- Keywords ----
-  keywords-block(keywords)
 
   // ---- Main Body ----
   body

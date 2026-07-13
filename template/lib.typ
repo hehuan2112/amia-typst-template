@@ -10,54 +10,79 @@
 //   - No page numbers
 // ============================================================
 
-// ---- Page Setup ----
-#set page(
-  paper: "us-letter",
-  margin: (left: 1in, right: 1in, top: 1in, bottom: 1in),
-  numbering: none,
-  header: none,
-)
+// ---- Document Styles ----
+// IMPORTANT: In Typst, top-level `#set`/`#show` rules in an *imported* module
+// do NOT propagate to the importing document — only `#let` definitions are
+// imported. So all document-wide styling is bundled into this function and
+// applied from inside `amia-symposium` (via `#show: template-styles`), which
+// makes the rules take effect on the actual paper body.
+#let template-styles(body) = {
+  // ---- Page Setup ----
+  set page(
+    paper: "us-letter",
+    margin: (left: 1in, right: 1in, top: 1in, bottom: 1in),
+    numbering: none,
+    header: none,
+  )
 
-// ---- Global Text Defaults ----
-#set text(
-  font: "Times New Roman",
-  size: 10pt,
-  lang: "en",
-)
+  // ---- Global Text Defaults ----
+  set text(
+    font: "Times New Roman",
+    size: 10pt,
+    lang: "en",
+  )
 
-// ---- Paragraph Defaults ----
-#set par(
-  justify: true,
-  leading: 0.65em,
-  first-line-indent: 0pt,
-  spacing: 3pt,             // body text: 3pt after
-)
+  // ---- Paragraph Defaults ----
+  // Leave `leading` and `spacing` at Typst defaults (0.65em / 1.2em) so body
+  // text has normal, non-dense line and paragraph spacing like the Word template.
+  set par(
+    justify: true,
+    first-line-indent: 0pt,
+    leading: 0.6em,
+    spacing: 1em
+  )
 
-// ---- Heading Defaults ----
-// All headings: 10pt (same as body). Zero spacing via block wrapper.
+  // ---- Heading Defaults ----
+  // All headings: 10pt (same as body). Compact block spacing (0.6em) keeps two
+  // adjacent headings tight; the larger gap above a heading that follows body
+  // text is provided by the body paragraph spacing itself.
 
-// Level 1: section headings — 10pt bold
-#show heading.where(level: 1): set text(size: 10pt, weight: "bold", style: "normal")
-#show heading.where(level: 1): block.with(above: 0pt, below: 0pt)
+  // Level 1: section headings — 10pt bold
+  show heading.where(level: 1): set text(size: 10pt, weight: "bold", style: "normal")
+  show heading.where(level: 1): set block(above: 1em, below: 0.6em)
 
-// Level 2: sub-section headings — 10pt bold + italic
-#show heading.where(level: 2): set text(size: 10pt, weight: "bold", style: "italic")
-#show heading.where(level: 2): block.with(above: 0pt, below: 0pt)
+  // Level 2: sub-section headings — 10pt bold + italic
+  show heading.where(level: 2): set text(size: 10pt, weight: "bold", style: "italic")
+  show heading.where(level: 2): set block(above: 0.8em, below: 0.5em)
 
-// Level 3: sub-sub-section headings — 10pt italic
-#show heading.where(level: 3): set text(size: 10pt, weight: "regular", style: "italic")
-#show heading.where(level: 3): block.with(above: 0pt, below: 0pt)
+  // Level 3: sub-sub-section headings — 10pt italic
+  show heading.where(level: 3): set text(size: 10pt, weight: "regular", style: "italic")
+  show heading.where(level: 3): set block(above: 1em, below: 0.6em)
 
-// ---- Figure / Table Caption Defaults ----
-#set figure(placement: top)
-#show figure.caption: set text(size: 9pt)
-#show figure.caption: set par(leading: 0.5em, spacing: 0pt)
+  // ---- Figure / Table Caption Defaults ----
+  // 9pt captions with a bold "Figure N." / "Table N." prefix, regular body.
+  set figure(placement: top)
+  set figure.caption(separator: [. ])
+  show figure.caption: set text(size: 9pt)
+  show figure.caption: set par(leading: 0.5em, spacing: 0pt)
+  show figure.caption: it => context [
+    #strong[#it.supplement #it.counter.display(it.numbering)#it.separator]#it.body
+  ]
 
-// ---- Table Defaults ----
-#set table(stroke: 0.5pt + black)
+  // ---- Table Defaults ----
+  // Tighter cell padding so tables aren't overly loose.
+  set table(stroke: 0.5pt + black, inset: (x: 6pt, y: 3pt))
 
-// ---- Helper: Vancouver-style superscript citations ----
-#show cite: super
+  // ---- Bibliography output style ----
+  // Drop the default "Bibliography" title (we render our own "References"
+  // heading). Slightly tighter line-height, with an even gap between entries
+  // that matches the line spacing so the list reads uniformly.
+  set bibliography(title: none)
+  show bibliography: set text(size: 9pt)
+  show bibliography: set par(first-line-indent: 0pt, leading: 0.5em, spacing: 0.5em)
+
+  body
+}
 
 // ---- Helper: Title Block ----
 // Renders title, authors (comma-separated), and affiliations with 1,2,3 numbering.
@@ -67,7 +92,7 @@
   // --- Title: 14pt bold ---
   set text(size: 14pt, weight: "bold")
   title-text
-  v(6pt)
+  v(2pt)
 
   // --- Authors: 12pt bold, comma-separated ---
   set text(size: 12pt, weight: "bold")
@@ -113,10 +138,5 @@
   set text(size: 10pt, weight: "bold")
   [References]
   set align(left)
-  v(0.3em)
+  v(0pt)
 }
-
-// ---- Bibliography output style ----
-#show bibliography: set heading(outlined: false)
-#show bibliography: set par(first-line-indent: 0pt, spacing: 0pt)
-#show bibliography: set text(size: 9pt)
