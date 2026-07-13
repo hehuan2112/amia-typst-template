@@ -57,6 +57,14 @@ Studies were included if they: (1) described the development or evaluation of an
 
 Two reviewers independently extracted data on study characteristics, NLP methods, CDS integration approach, and performance outcomes. Disagreements were resolved through consensus. Study quality was assessed using a modified version of the Newcastle-Ottawa Scale adapted for NLP-CDS studies.
 
+== Statistical Analysis
+
+We summarized model performance using the $F_1$ score, the harmonic mean of precision $P$ and recall $R$, defined in @eq-f1. Inline expressions such as $P = "TP" / ("TP" + "FP")$ are written between single dollar signs, while display equations are placed between spaced dollar signs and are numbered automatically:
+
+$ F_1 = 2 dot (P dot R) / (P + R) $ <eq-f1>
+
+Inter-rater agreement was assessed with Cohen's $kappa$, and pooled estimates were computed under a random-effects model.
+
 = Results
 
 == Study Selection

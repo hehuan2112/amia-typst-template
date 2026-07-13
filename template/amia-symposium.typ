@@ -16,7 +16,7 @@
 //     ),
 //     abstract: [#lorem(80)],
 //     keywords: ("NLP", "Clinical Informatics"),
-//     bib: bibliography("refs.bib", style: "nlm-citation-sequence"),
+//     bib: bibliography("refs.bib", style: "american-medical-association"),
 //   )
 // ============================================================
 

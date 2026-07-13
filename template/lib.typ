@@ -6,7 +6,8 @@
 //   - Title: 14pt bold centered
 //   - Authors: 12pt bold centered, comma-separated
 //   - All headings 10pt: bold / bold+italic / italic
-//   - Vancouver-style superscript citations
+//   - AMA/NLM-style superscript citations (no brackets, comma-separated)
+//   - Numbered equations (1), (2), ...
 //   - No page numbers
 // ============================================================
 
@@ -33,8 +34,8 @@
   )
 
   // ---- Paragraph Defaults ----
-  // Leave `leading` and `spacing` at Typst defaults (0.65em / 1.2em) so body
-  // text has normal, non-dense line and paragraph spacing like the Word template.
+  // Slightly tightened line-height (0.6em) and paragraph spacing (1em) for a
+  // compact but readable body, close to the Word template.
   set par(
     justify: true,
     first-line-indent: 0pt,
@@ -72,6 +73,10 @@
   // ---- Table Defaults ----
   // Tighter cell padding so tables aren't overly loose.
   set table(stroke: 0.5pt + black, inset: (x: 6pt, y: 3pt))
+
+  // ---- Equation Defaults ----
+  // Number display equations as (1), (2), ... on the right; referenceable via labels.
+  set math.equation(numbering: "(1)")
 
   // ---- Bibliography output style ----
   // Drop the default "Bibliography" title (we render our own "References"
@@ -118,12 +123,19 @@
 }
 
 // ---- Helper: Abstract Block ----
+// "Abstract" sits on its own line like a section heading; the abstract text
+// starts on the next line, in italic.
 #let abstract-block(body) = {
   set align(left)
-  set text(size: 10pt, weight: "bold")
-  [Abstract. ]
-  set text(size: 10pt, weight: "regular")
-  body
+  {
+    set text(size: 10pt, weight: "bold")
+    [Abstract]
+    linebreak()
+  }
+  {
+    set text(size: 10pt, style: "italic")
+    body
+  }
   v(6pt)
 }
 
