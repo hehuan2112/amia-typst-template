@@ -98,13 +98,17 @@
   set text(size: 12pt, weight: "bold")
   let author-entries = authors.map(((name, inst-idxs)) => {
     let sup-nums = inst-idxs.map(i => super(str(i)))
-    [#name#sup-nums.join(",")]
+    [#name#sup-nums.join(super(","))]
   })
   author-entries.join(", ")
-  v(4pt)
+  v(0pt)
 
   // --- Affiliations: numbered 1, 2, 3 ---
-  set text(size: 10pt, weight: "regular", style: "italic")
+  set text(
+    size: 10pt, 
+    weight: "bold", 
+    // style: "italic"
+  )
   let affil-entries = affiliations.enumerate().map(((i, text)) => {
     let num = super(str(i + 1))
     [#num #text]
