@@ -34,17 +34,19 @@
 )
 
 // ---- Heading Defaults ----
-// Remove ALL above/below spacing from every heading
-#show heading: block.with(above: 0pt, below: 0pt)
+// All headings: 10pt (same as body). Zero spacing via block wrapper.
 
 // Level 1: section headings — 10pt bold
 #show heading.where(level: 1): set text(size: 10pt, weight: "bold", style: "normal")
+#show heading.where(level: 1): block.with(above: 0pt, below: 0pt)
 
 // Level 2: sub-section headings — 10pt bold + italic
 #show heading.where(level: 2): set text(size: 10pt, weight: "bold", style: "italic")
+#show heading.where(level: 2): block.with(above: 0pt, below: 0pt)
 
 // Level 3: sub-sub-section headings — 10pt italic
 #show heading.where(level: 3): set text(size: 10pt, weight: "regular", style: "italic")
+#show heading.where(level: 3): block.with(above: 0pt, below: 0pt)
 
 // ---- Figure / Table Caption Defaults ----
 #set figure(placement: top)
