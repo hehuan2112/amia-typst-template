@@ -5,7 +5,7 @@
 //   - Times New Roman 10pt, single-spaced, justified
 //   - Title: 14pt bold centered
 //   - Authors: 12pt bold centered, comma-separated
-//   - 12pt headings: bold / bold+italic / italic
+//   - All headings 10pt: bold / bold+italic / italic
 //   - Vancouver-style superscript citations
 //   - No page numbers
 // ============================================================
@@ -34,22 +34,17 @@
 )
 
 // ---- Heading Defaults ----
-#set heading(
-  numbering: none,
-  outlined: true,
-)
+// Remove ALL above/below spacing from every heading
+#show heading: block.with(above: 0pt, below: 0pt)
 
-// Level 1: section headings (e.g., Introduction, Methods) — 12pt bold
-#show heading.where(level: 1): set text(size: 12pt, weight: "bold", style: "normal")
-#show heading.where(level: 1): set par(leading: 0.65em, first-line-indent: 0pt, spacing: 3pt)
+// Level 1: section headings — 10pt bold
+#show heading.where(level: 1): set text(size: 10pt, weight: "bold", style: "normal")
 
-// Level 2: sub-section headings — 12pt bold + italic
-#show heading.where(level: 2): set text(size: 12pt, weight: "bold", style: "italic")
-#show heading.where(level: 2): set par(leading: 0.65em, first-line-indent: 0pt, spacing: 3pt)
+// Level 2: sub-section headings — 10pt bold + italic
+#show heading.where(level: 2): set text(size: 10pt, weight: "bold", style: "italic")
 
-// Level 3: sub-sub-section headings — 12pt italic
-#show heading.where(level: 3): set text(size: 12pt, weight: "regular", style: "italic")
-#show heading.where(level: 3): set par(leading: 0.65em, first-line-indent: 0pt, spacing: 3pt)
+// Level 3: sub-sub-section headings — 10pt italic
+#show heading.where(level: 3): set text(size: 10pt, weight: "regular", style: "italic")
 
 // ---- Figure / Table Caption Defaults ----
 #set figure(placement: top)
@@ -92,7 +87,6 @@
 }
 
 // ---- Helper: Abstract Block ----
-// "Abstract" heading (sentence case) then body text.
 #let abstract-block(body) = {
   set align(left)
   set text(size: 10pt, weight: "bold")
@@ -114,14 +108,13 @@
 // ---- Helper: References Heading ----
 #let references-heading() = {
   set align(center)
-  set text(size: 12pt, weight: "bold")
+  set text(size: 10pt, weight: "bold")
   [References]
   set align(left)
   v(0.3em)
 }
 
 // ---- Bibliography output style ----
-// Suppress the auto "Bibliography" heading; 9pt text
 #show bibliography: set heading(outlined: false)
 #show bibliography: set par(first-line-indent: 0pt, spacing: 0pt)
 #show bibliography: set text(size: 9pt)

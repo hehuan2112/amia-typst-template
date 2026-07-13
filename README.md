@@ -9,7 +9,7 @@ A Typst template for the **AMIA Annual Symposium** paper submission format.
 - ✅ **Authors on one line** comma-separated, with superscript 1,2,3 affiliation markers
 - ✅ Vancouver-style **superscript** citations (`nlm-citation-sequence`)
 - ✅ **No page numbers** (per AMIA requirement)
-- ✅ All headings **12pt** (bold / bold+italic / italic)
+- ✅ All headings **10pt** (bold / bold+italic / italic), same size as body
 - ✅ Abstract and keywords block
 - ✅ **3pt** paragraph spacing after body text
 - ✅ **9pt** figure/table captions
@@ -119,9 +119,9 @@ The template is designed for **Papers** (5–10 pages) and **Student Papers**. F
 - [x] Title: 14pt bold centered
 - [x] Authors: 12pt bold centered, comma-separated, with numeric superscripts
 - [x] Abstract: sentence case "Abstract." label
-- [x] Section headings (L1): 12pt bold
-- [x] Subsection headings (L2): 12pt bold italic
-- [x] Sub-subsection headings (L3): 12pt italic
+- [x] Section headings (L1): 10pt bold
+- [x] Subsection headings (L2): 10pt bold italic
+- [x] Sub-subsection headings (L3): 10pt italic
 - [x] Body text: 3pt paragraph spacing after
 - [x] Vancouver-style superscript citations
 - [x] References listed in order of appearance
