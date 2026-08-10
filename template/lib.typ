@@ -39,8 +39,8 @@
   set par(
     justify: true,
     first-line-indent: 0pt,
-    leading: 0.6em,
-    spacing: 1em
+    leading: 0.5em,
+    spacing: 1em,
   )
 
   // ---- Heading Defaults ----
