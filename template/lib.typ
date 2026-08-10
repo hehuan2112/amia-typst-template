@@ -34,19 +34,19 @@
   )
 
   // ---- Paragraph Defaults ----
-  // Slightly tightened line-height (0.6em) and paragraph spacing (1em) for a
-  // compact but readable body, close to the Word template.
+  // Match paragraph spacing to the line leading so consecutive paragraphs
+  // stay on the same vertical rhythm without an extra paragraph gap. Section
+  // spacing is controlled by the heading block rules below.
   set par(
     justify: true,
     first-line-indent: 0pt,
     leading: 0.5em,
-    spacing: 1em,
+    spacing: 0.5em,
   )
 
   // ---- Heading Defaults ----
-  // All headings: 10pt (same as body). Compact block spacing (0.6em) keeps two
-  // adjacent headings tight; the larger gap above a heading that follows body
-  // text is provided by the body paragraph spacing itself.
+  // All headings: 10pt (same as body). Their block rules provide the spacing
+  // around section boundaries independently of body paragraph spacing.
 
   // Level 1: section headings — 10pt bold
   show heading.where(level: 1): set text(size: 10pt, weight: "bold", style: "normal")
@@ -99,7 +99,7 @@
   // --- Title: 14pt bold ---
   set text(size: 14pt, weight: "bold")
   title-text
-  v(0pt)
+  v(1pt)
 
   // --- Authors: 12pt bold, comma-separated ---
   set text(size: 12pt, weight: "bold")
@@ -147,7 +147,7 @@
     set text(size: 10pt, style: "italic")
     body
   }
-  v(6pt)
+  v(3pt)
 }
 
 // ---- Helper: Keywords ----
@@ -161,9 +161,9 @@
 
 // ---- Helper: References Heading ----
 #let references-heading() = {
+  v(0.3em)
   set align(center)
   set text(size: 10pt, weight: "bold")
   [References]
   set align(left)
-  v(0pt)
 }
