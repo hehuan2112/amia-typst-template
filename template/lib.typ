@@ -91,13 +91,15 @@
 
 // ---- Helper: Title Block ----
 // Renders title, authors (comma-separated), and affiliations with 1,2,3 numbering.
-#let title-block(title-text, authors, affiliations) = {
+// `author-breaks` contains 1-based positions after which a hard line break is inserted.
+#let title-block(title-text, authors, affiliations, author-breaks: ()) = {
   set align(center)
+  set par(justify: false, leading: 0.5em)
 
   // --- Title: 14pt bold ---
   set text(size: 14pt, weight: "bold")
   title-text
-  v(2pt)
+  v(0pt)
 
   // --- Authors: 12pt bold, comma-separated ---
   set text(size: 12pt, weight: "bold")
@@ -105,12 +107,21 @@
     let sup-nums = inst-idxs.map(i => super(str(i)))
     [#name#sup-nums.join(super(","))]
   })
-  author-entries.join(", ")
+  for (i, entry) in author-entries.enumerate() {
+    entry
+    if i < author-entries.len() - 1 {
+      if author-breaks.contains(i + 1) {
+        linebreak()
+      } else {
+        [, ]
+      }
+    }
+  }
   v(0pt)
 
   // --- Affiliations: numbered 1, 2, 3 ---
   set text(
-    size: 10pt, 
+    size: 11pt,
     weight: "bold", 
     // style: "italic"
   )
@@ -119,7 +130,7 @@
     [#num #text]
   })
   affil-entries.join(linebreak())
-  v(8pt)
+  v(0pt)
 }
 
 // ---- Helper: Abstract Block ----
