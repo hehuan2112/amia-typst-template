@@ -24,7 +24,7 @@
   author-breaks: (3,6,),
 
   affiliations: (
-    "Division of Hematology/Oncology, Mayo Clinic Arizona, Phoenix, AZ",
+    "Division of Hematology and Oncology, Mayo Clinic Arizona, Phoenix, AZ",
     "American Society of Clinical Oncology, Alexandria, VA",
     "Warren Alpert Medical School, Brown University, Providence, RI",
   ),
@@ -45,11 +45,13 @@
 
 = Introduction
 
-Living guidelines address areas in which evidence and recommended care evolve rapidly, yet their clinical algorithms are commonly distributed as static figures. This mismatch is consequential for metastatic castration-resistant prostate cancer (mCRPC), where pathways depend on prior therapy, genomic findings, symptoms, and disease distribution. The ASCO guideline includes multiple treatment classes and acknowledges that evidence for optimal sequencing remains limited #cite(<garje2025mcrpc>).
+Our team developed ASCO's first living guideline in prostate cancer and the first in any genitourinary cancer: systemic therapy for metastatic castration-resistant prostate cancer (mCRPC) #cite(<garje2025mcrpc>)#cite(<taplin2026mcrpc>). During the development and ongoing update of this guideline, panelists must repeatedly review how each clinical question is translated into treatment decisions and determine whether the decision logic remains coherent as new evidence is incorporated.
 
-A static tree provides an overview, but dense branching obscures which attributes led to visible options, why alternatives were excluded, what information is missing, and what changed after an update. Computer-interpretable guideline research established formal representations and patient-specific execution #cite(<peleg2013cig>) and demonstrated data-driven path highlighting #cite(<buchtela2004presentation>). We revisit this problem as visual analytics for a living oncology guideline with an inspectable agent layer.
+However, conventional static diagrams do not adequately support this review. Treatment recommendations can depend on many combinations of prior therapies, biomarkers, disease characteristics, and special clinical circumstances. As the number of possible combinations grows, a single static figure cannot clearly represent the range of valid choices or make the decision process behind a recommendation easy to follow. The same limitation affects the guideline's clinical use: physicians must manually trace an individual patient's information through a dense diagram, making it difficult to apply the guideline step by step during decision making.
 
-Our prototype separates clinical logic, visual rendering, and interaction. It supports navigation and review of published recommendations rather than replacing clinical judgment or creating a new recommendation model.
+To address these challenges, we are developing an interactive, agent-based visual analytics system that turns the guideline algorithms into an inspectable decision pathway. Panelists can examine how combinations of clinical factors map to recommendations as the guideline evolves, while physicians can enter a patient description and move step by step through the applicable branches and treatment options. In addition, a conversational agent helps translate questions and case descriptions into explicit interface actions, with the resulting pathway remaining visible and editable for review. The system supports guideline development and clinical navigation without generating new recommendations or replacing expert judgment.
+
+#linebreak()
 
 #figure(
   image("fig1-algorithm-vis.png", width: 100%),
@@ -59,13 +61,21 @@ Our prototype separates clinical logic, visual rendering, and interaction. It su
 
 = Methods and System Design
 
-We translated the algorithm into a typed directed graph. Nodes distinguish patient state, decision condition, treatment option, recommendation, and evidence; edges distinguish eligibility, exclusion, sequencing, and alternatives. Stable identifiers link elements to recommendation text. Automated checks identify unreachable nodes, invalid references, and paths without an explicit outcome. This representation separates content from layout and supports version comparison.
+== User Study and Iterative Design
 
-The pipeline transforms the graph into reusable Typst components and resolution-independent PDF/SVG views (@fig-system). Typst specifies typography, color, node appearance, legends, and page composition under version control; a graph layout stage determines placement. Typst provides reproducible output, while the application layer provides interaction.
+To identify user needs and understand the complexity of the guideline review process, we began with a formative user study with guideline panelists. We discussed how panelists reviewed the clinical algorithm during guideline development and updates, and identified the functions needed to support this work. Because the underlying algorithm contains many interdependent clinical decisions, we then worked with the panelists to examine its structure and created mockups that explored alternative visual and interaction designs. The mockups were reviewed with the panelists, and their design feedback was used to refine the requirements before we implemented the current prototype (@fig-system).
 
-The interface applies progressive disclosure. Users can enter or revise case variables, highlight the resulting path, expand alternatives, and inspect inclusion or exclusion reasons. Recommendations retain a visible source and version. The design uses selection, filtering, and details on demand #cite(<heer2012interactive>).
+== Graph-Based Visualization
 
-An agent maps a case description to explicit graph variables and requests actions through a constrained tool layer. The interface applies the actions, highlights the path, and displays missing or uncertain variables. Inferred values remain editable. The agent navigates published logic rather than silently producing a recommendation, supporting correction and explanation #cite(<amershi2019guidelines>).
+To foreground the logic of the clinical algorithm, the central workspace uses a graph-based visualization. Nodes represent the key components of each decision, including prior treatments, biomarker tests, special clinical circumstances, and treatment options. The interface determines which nodes to display according to the guideline logic and the user's current selections, allowing the visualization to focus on the decision structure relevant to the case.
+
+Directed links encode dependencies between decisions. Light-gray links represent relationships that have not been activated because the corresponding conditions may not be satisfied. Animated blue dotted links show the active decision process produced by the user's selections, making the sequence of triggered relationships visually distinct from the remaining possibilities.
+
+== Interaction Design
+
+Interaction is organized through a three-column layout. The left column contains the conversational chat and related controls. The center column contains the graph-based diagram. The right column serves as a detail panel: when a user selects any node, it displays information about that node, such as details of a biomarker test, together with the node's location in the source guideline, including the relevant section or recommendation.
+
+When a selection is made, the viewport automatically pans and zooms to fit the currently visible nodes. Downstream nodes and connections update in response to the selected node and its associated conditions. As the user proceeds, the applicable pathway is progressively revealed from left to right, allowing changes in the decision process to be followed step by step.
 
 = Preliminary Results
 
@@ -80,4 +90,3 @@ The walkthroughs also exposed a central problem: real decisions do not always be
 We treat a living guideline as a versioned knowledge artifact and an interactive visual object. A typed clinical graph is separated from reproducible Typst rendering and interaction. Agent reasoning appears as visible state--selected conditions, highlighted edges, unresolved variables, and alternatives--rather than being hidden inside a response.
 
 Next, independent clinical review and regression tests will assess graph correctness across versions. Scenario-based testing will compare interactive and static algorithms using pathway accuracy, time, workload, missing-information detection, and correction of agent errors. We will also measure the effort and error rate of implementing a living update. Future work will address multi-path recommendations, uncertainty, contraindications, patient preferences, temporal history, and version differences. Clinical use requires governance, provenance, security, and further validation.
-

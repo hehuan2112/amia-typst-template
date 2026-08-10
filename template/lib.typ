@@ -64,6 +64,7 @@
   // 9pt captions with a bold "Figure N." / "Table N." prefix, regular body.
   set figure(placement: top)
   set figure.caption(separator: [. ])
+  show figure.caption: set align(left)
   show figure.caption: set text(size: 9pt)
   show figure.caption: set par(leading: 0.5em, spacing: 0pt)
   show figure.caption: it => context [
