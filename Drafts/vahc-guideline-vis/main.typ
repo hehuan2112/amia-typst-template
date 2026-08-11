@@ -3,6 +3,7 @@
 // typst compile --root . drafts/vahc-guideline-vis/main.typ drafts/vahc-guideline-vis/main.pdf
 
 #import "../../template/amia-symposium.typ": amia-symposium
+#import "@preview/wrap-it:0.1.1": wrap-content
 
 #show: amia-symposium.with(
   title: "Making Living Clinical Practice Guidelines Interactive: An Agent-Based Visual Analytics Tool for Decision Pathway Exploration",
@@ -59,34 +60,39 @@ To address these challenges, we are developing an interactive, agent-based visua
   caption: [Interactive visualization of the ASCO mCRPC treatment algorithm. A conversational agent interprets the described case while the shared interface exposes selected prior treatment, biomarker status, special situations, connected treatment options, and source-linked details. The highlighted state remains visible and editable for clinical review.],
 ) <fig-system>
 
-= Methods and System Design
+#pagebreak()
 
-== User Study and Iterative Design
+#let architecture-figure = [
+  #figure(
+    image("fig2.png", width: 100%),
+    placement: none,
+    caption: [Three-layer system architecture. Grounded in the algorithm graph and guideline text, the Guideline Agent returns actions that select or focus nodes, control the visualization camera, and open the complete decision path for the current patient profile.],
+  ) <fig-architecture>
+]
 
-To identify user needs and understand the complexity of the guideline review process, we began with a formative user study with guideline panelists. We discussed how panelists reviewed the clinical algorithm during guideline development and updates, and identified the functions needed to support this work. Because the underlying algorithm contains many interdependent clinical decisions, we then worked with the panelists to examine its structure and created mockups that explored alternative visual and interaction designs. The mockups were reviewed with the panelists, and their design feedback was used to refine the requirements before we implemented the current prototype (@fig-system).
+#wrap-content(
+  architecture-figure,
+  align: top + right,
+  columns: (1.35fr, 1fr),
+  column-gutter: 12pt,
+)[
+  = Methods
 
-== Graph-Based Visualization
+  To identify user needs and understand the complexity of the guideline review process, we began with a formative user study with guideline panelists. We discussed how panelists reviewed the clinical algorithm during guideline development and updates, and identified the functions needed to support this work. Because the underlying algorithm contains many interdependent clinical decisions, we then worked with the panelists to examine its structure and created mockups that explored alternative visual and interaction designs. Based on the feedback on the mockups, we designed an interactive graph-based visualization (@fig-system).
 
-To foreground the logic of the clinical algorithm, the central workspace uses a graph-based visualization. Nodes represent the key components of each decision, including prior treatments, biomarker tests, special clinical circumstances, and treatment options. The interface determines which nodes to display according to the guideline logic and the user's current selections, allowing the visualization to focus on the decision structure relevant to the case.
+  *System Architecture:* The system uses the three-layer architecture shown in @fig-architecture. The interactive visualization layer contains the Chat Interface, graph-based visualization, and an agent action schema for selecting or focusing nodes, controlling the visualization camera, and opening a complete decision path. The coding agent-based backend contains the Guideline Agent, System Prompts, predefined tools, and the Coding Agent SDK. The data and knowledge layer supplies the structured algorithm graph and mCRPC guideline text that ground these actions.
 
-Directed links encode dependencies between decisions. Light-gray links represent relationships that have not been activated because the corresponding conditions may not be satisfied. Animated blue dotted links show the active decision process produced by the user's selections, making the sequence of triggered relationships visually distinct from the remaining possibilities.
+  *Visualization Design:* The interface uses a three-column layout: the left column provides conversational chat and related controls, the center presents the guideline algorithm as an interactive graph-based diagram, and the right displays details about the selected node. In the central graph, nodes represent key decision components, including prior treatments, biomarker tests, special clinical circumstances, and treatment options. Directed links encode dependencies between decisions. Light-gray links represent relationships that have not been activated because the corresponding conditions may not be satisfied, whereas blue dotted links show the active decision process produced by the user's selections. Together, these visual encodings distinguish the selected pathway from the remaining possibilities without removing the broader decision context.
 
-== Interaction Design
-
-Interaction is organized through a three-column layout. The left column contains the conversational chat and related controls. The center column contains the graph-based diagram. The right column serves as a detail panel: when a user selects any node, it displays information about that node, such as details of a biomarker test, together with the node's location in the source guideline, including the relevant section or recommendation.
-
-When a selection is made, the viewport automatically pans and zooms to fit the currently visible nodes. Downstream nodes and connections update in response to the selected node and its associated conditions. As the user proceeds, the applicable pathway is progressively revealed from left to right, allowing changes in the decision process to be followed step by step.
+  *Interaction Design:* The interface supports two layers of interaction. First, users can directly select nodes and navigate the graph. Selecting a node automatically reveals the available options associated with that decision and displays details about the selected node in the right-hand panel. Second, when a user submits a question through the Chat Interface, the Guideline Agent can operate the same interface to present the result. It can select or focus relevant nodes, adjust the visualization camera, and open the corresponding decision path. These agent-driven interface changes remain visible for users to inspect and modify.
+]
 
 = Preliminary Results
 
-We used prototype walkthroughs with guideline panel members to obtain formative feedback. Reviewers explored representative patient descriptions and inspected pathways, options, and explanations. They reported that the prototype conveyed basic pathway information and that focused highlighting helped them follow a case through the graph.
+We implemented the proposed design as a web application using Vue.js and Vue Flow, with a Guideline Agent developed using the Claude Code SDK. A preliminary version is publicly available at #link("https://livingevidence.github.io/algochat/")[livingevidence.github.io/algochat/]. We demonstrated the prototype to guideline panel members using representative patient cases. Feedback was positive: experts felt that the Guideline Agent offered more functionality and interactivity than a static diagram, particularly by translating cases into visible pathways and exposing available options and node-level details within the shared interface.
 
-The walkthroughs also exposed a central problem: real decisions do not always behave like a tree. Multiple options may remain valid, prior treatments create distant dependencies, and incomplete information may prevent a single path. Reviewers emphasized deeper integration with realistic clinical scenarios. This early evaluation does not establish improvements in accuracy, efficiency, or outcomes.
+Meanwhile, experts also highlighted two limitations. First, the pathway follows a fixed order, such as requiring prior treatment to be selected before HRR status, even though some clinical factors may merit earlier consideration. Second, the interface lacks a global view of potential treatment options, which become fully visible only after the user reaches the end of the pathway.
 
-// #pagebreak()
+= Future Work
 
-= Discussion and Future Work
-
-We treat a living guideline as a versioned knowledge artifact and an interactive visual object. A typed clinical graph is separated from reproducible Typst rendering and interaction. Agent reasoning appears as visible state--selected conditions, highlighted edges, unresolved variables, and alternatives--rather than being hidden inside a response.
-
-Next, independent clinical review and regression tests will assess graph correctness across versions. Scenario-based testing will compare interactive and static algorithms using pathway accuracy, time, workload, missing-information detection, and correction of agent errors. We will also measure the effort and error rate of implementing a living update. Future work will address multi-path recommendations, uncertainty, contraindications, patient preferences, temporal history, and version differences. Clinical use requires governance, provenance, security, and further validation.
+Future work will advance the prototype for living guideline review and clinical navigation through refined agent-guided interaction, broader scenario coverage, and structured evaluation of usability, pathway accuracy, and expert oversight.
